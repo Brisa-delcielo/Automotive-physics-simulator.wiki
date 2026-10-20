@@ -4,60 +4,60 @@ The Automotive Physics Simulator relies on classical mechanics and standard auto
 
 ---
 
-## 1. Power-to-Weight Ratio (R)
+## 1. Power-to-Weight Ratio ($R$)
 
-R = m / P
+$$R = \frac{m}{P}$$
 
-* Description: Measures how many kilograms of mass each horsepower (HP) of the engine has to pull.
-* Variables:
-  - m: Vehicle mass / weight in kilograms (kg).
-  - P: Engine power in horsepower (HP).
-* Engineering Impact: A lower ratio means the vehicle has more thrust relative to its weight, resulting in faster and more agile acceleration. Supercars and race cars typically aim for very low power-to-weight ratios.
-
----
-
-## 2. Braking Distance (d)
-
-d = v^2 / (2 * mu * g)
-
-* Description: Estimates the stopping distance in meters from a given speed, relying purely on the friction between the tires and the road surface.
-* Variables:
-  - v: Velocity in meters per second (m/s).
-  - mu: Coefficient of friction (e.g., approximately 0.80 for dry asphalt).
-  - g: Acceleration due to gravity (9.81 m/s^2).
-* Key Takeaway: Because velocity is squared (v^2), doubling your speed quadruples your braking distance. 
+* **Description:** Measures how many kilograms of mass each horsepower (HP) of the engine has to pull.
+* **Variables:**
+  - $m$: Vehicle mass / weight in kilograms ($\text{kg}$).
+  - $P$: Engine power in horsepower ($\text{HP}$).
+* **Engineering Impact:** A lower ratio means the vehicle has more thrust relative to its weight, resulting in faster and more agile acceleration. Supercars and race cars typically aim for very low power-to-weight ratios.
 
 ---
 
-## 3. Aerodynamic Drag (Fd)
+## 2. Braking Distance ($d$)
 
-Fd = 0.5 * rho * Cx * A * v^2
+$$d = \frac{v^2}{2 \cdot \mu \cdot g}$$
 
-* Description: Calculates the aerodynamic resistance force in Newtons (N) opposing the vehicle's forward motion.
-* Variables:
-  - 0.5: Physical constant from the drag equation.
-  - rho: Air density (defaulted to approximately 1.225 kg/m^3 at sea level).
-  - Cx: Drag coefficient (set to 0.32 as a standard car baseline).
-  - A: Frontal area of the vehicle (set to 2.2 m^2).
-  - v^2: Velocity squared.
-* Key Takeaway: Just like braking, drag increases exponentially with speed due to the velocity-squared factor, making high-speed acceleration much harder to sustain.
+* **Description:** Estimates the stopping distance in meters from a given speed, relying purely on the friction between the tires and the road surface.
+* **Variables:**
+  - $v$: Velocity in meters per second ($\text{m/s}$).
+  - $\mu$: Coefficient of friction (e.g., $\approx 0.80$ for dry asphalt).
+  - $g$: Acceleration due to gravity ($9.81 \, \text{m/s}^2$).
+* **Key Takeaway:** Because velocity is squared ($v^2$), **doubling your speed quadruples your braking distance**. 
 
 ---
 
-## 4. Traction Force & Adhesion Limit (Ft)
+## 3. Aerodynamic Drag ($F_d$)
 
-Ft = P_watts / v_ms  and  F_max = mu * m * g
+$$F_d = 0.5 \cdot \rho \cdot C_x \cdot A \cdot v^2$$
 
-* Description: Computes the theoretical engine thrust based on power and speed, while enforcing a strict grip limit based on tire adhesion.
-* How it works in the simulation:
-  1. The engine power is converted to Watts (P_watts = P_hp * 745.7) and divided by the vehicle's speed in m/s to find the raw thrust.
-  2. The maximum available grip (F_max) is calculated using the friction coefficient, mass, and gravity.
-  3. A min function ensures that if the engine's theoretical thrust exceeds the tire's grip, the force is capped at F_max, simulating wheelspin.
+* **Description:** Calculates the aerodynamic resistance force in Newtons ($\text{N}$) opposing the vehicle's forward motion.
+* **Variables:**
+  - $0.5$: Physical constant from the drag equation.
+  - $\rho$: Air density (defaulted to $\approx 1.225 \, \text{kg/m}^3$ at sea level).
+  - $C_x$: Drag coefficient (set to $0.32$ as a standard car baseline).
+  - $A$: Frontal area of the vehicle (set to $2.2 \, \text{m}^2$).
+  - $v^2$: Velocity squared.
+* **Key Takeaway:** Just like braking, drag increases exponentially with speed due to the velocity-squared factor, making high-speed acceleration much harder to sustain.
 
 ---
 
-## 5. Net Acceleration (a)
+## 4. Traction Force & Adhesion Limit ($F_t$)
 
-a = (F_traction - F_aero) / m
+$$F_t = \frac{P_{watts}}{v_{ms}} \quad \text{and} \quad F_{max} = \mu \cdot m \cdot g$$
 
-* Description: Applying Newton's Second Law (F = m * a), the simulator calculates the net acceleration by subtracting the aerodynamic drag from the traction force and dividing the resulting net force by the vehicle's mass.
+* **Description:** Computes the theoretical engine thrust based on power and speed, while enforcing a strict grip limit based on tire adhesion.
+* **How it works in the simulation:**
+  1. The engine power is converted to Watts ($P_{watts} = P_{hp} \times 745.7$) and divided by the vehicle's speed in $\text{m/s}$ to find the raw thrust.
+  2. The maximum available grip ($F_{max}$) is calculated using the friction coefficient, mass, and gravity.
+  3. A `Math.min()` function ensures that if the engine's theoretical thrust exceeds the tire's grip, the force is capped at $F_{max}$, simulating wheelspin.
+
+---
+
+## 5. Net Acceleration ($a$)
+
+$$a = \frac{F_{traction} - F_{aero}}{m}$$
+
+* **Description:** Applying Newton's Second Law ($F = m \cdot a$), the simulator calculates the net acceleration by subtracting the aerodynamic drag from the traction force and dividing the resulting net force by the vehicle's mass.
